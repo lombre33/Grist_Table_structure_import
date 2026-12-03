@@ -899,6 +899,11 @@ label + .hint {
   color: var(--danger);
 }
 
+/* Under the heading of the preview: what the text lacks, with the same gap as a field before the choices that follow. */
+#types-only-note {
+  margin-bottom: 14px;
+}
+
 /* The dialogs: Réglages, and the confirmation Import asks for before it writes in the document */
 
 dialog.dialog {

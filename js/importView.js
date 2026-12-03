@@ -18,6 +18,8 @@ const MAX_NOTES_SHOWN = 100; // a text pasted from anywhere can give one note pe
 export function render(ctx) {
   const { ui, state } = ctx;
   ui.previewHeading.textContent = translate(state.parsed.length > 0 ? "import.step2.eyebrow" : "import.step2.none");
+  ui.typesOnlyNote.hidden = !state.typesOnly; // above the preview, where it is read: a text from Grist's Code View has no labels or choices to give
+  ui.typesOnlyNote.textContent = state.typesOnly ? translate("import.typesOnly") : "";
   ui.modeHint.textContent = translate(modeOf(ui) === "existing" ? "import.mode.existing.desc" : "import.mode.create.desc");
   renderTargetProblem(ctx);
   return modeOf(ui) === "existing" ? renderExisting(ctx) : renderCreate(ctx);

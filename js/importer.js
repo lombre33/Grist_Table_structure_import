@@ -3,7 +3,7 @@
  * Grist column definitions and apply them to the document. No DOM here.
  */
 
-import { elementCounts, omitElements } from "./elements.js";
+import { carriesOnlyTypes, elementCounts, omitElements } from "./elements.js";
 import { defaultLiteralForType, resolveColumnType, splitType } from "./gristTypes.js";
 import { fetchDocSchema, existingColumnIds } from "./schema.js";
 import { callGrist, reportError, writeGrist } from "./util.js";
@@ -111,6 +111,9 @@ export function resolveColumns(table, tableIds, documentTableIds, { excluded = n
   if (computed.length > 0) warnings.push({ key: "warn.computedColumns", params: { columns: computed.map((col) => col.id).join(", ") } });
   return { columns: columns.map((col) => omitElements(col, omit)), warnings, counts: elementCounts(columns.filter((col) => !excluded.has(col.id))) };
 }
+
+/** Whether the parsed `tables` give the types of their columns and nothing of what only this widget's Export writes (labels, descriptions, choices, formats, display columns): what Grist's Code View gives. */
+export const givesTypesOnly = (tables) => tables.length > 0 && tables.every((table) => carriesOnlyTypes(resolveColumns(table, new Map(), null).counts));
 
 const keyOf = (tableId, colId) => `${tableId}.${colId}`;
 

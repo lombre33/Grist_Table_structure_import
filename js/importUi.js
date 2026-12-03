@@ -10,6 +10,7 @@ export const importUi = () => ({
     modeHint: "mode-hint",
     previewSection: "preview-section",
     previewHeading: "preview-heading",
+    typesOnlyNote: "types-only-note",
     sourcePickerRow: "table-picker-row",
     sourceSelect: "table-select",
     checklistRow: "table-multi-picker-row",

@@ -10,10 +10,11 @@ export const freshExisting = (index = 0) => ({ index, excluded: new Set(), colum
  * - parsed: the tables found in the text; warnings: about the text, and about reading the document;
  * - docSchema: this document's tables and columns, null when unreadable;
  * - entries: "new table" mode, one per ticked table: { index, table, id, excluded, columns, input, error, about };
+ * - typesOnly: the text gives the types of the columns and nothing of what only this widget's Export writes (see givesTypesOnly);
  * - omitted: the elements (see elements.js) left out of what is created: the formulas, until the user asks for them;
  * - busy: an action is being applied.
  */
-export const freshState = () => ({ parsed: [], warnings: [], docSchema: null, entries: [], existing: freshExisting(), omitted: new Set(["formulas"]), busy: false });
+export const freshState = () => ({ parsed: [], warnings: [], docSchema: null, typesOnly: false, entries: [], existing: freshExisting(), omitted: new Set(["formulas"]), busy: false });
 
 /** Back to before the analysis: what the text gave is forgotten and the formulas are left out again; `busy` belongs to the action in progress. */
 export function resetState(state) {

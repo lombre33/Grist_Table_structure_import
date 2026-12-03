@@ -49,6 +49,12 @@ function elementsOf(col) {
   };
 }
 
+/** What Grist's own Code View does not write (the others, formulas and two-way links among them, it does): only this widget's Export writes these. */
+const BEYOND_CODE_VIEW = ["labels", "descriptions", "choices", "options", "displayColumns"];
+
+/** Whether `counts` (from `elementCounts`) say that nothing of `BEYOND_CODE_VIEW` is there: the text gives the types, as Code View does. */
+export const carriesOnlyTypes = (counts) => BEYOND_CODE_VIEW.every((element) => counts[element] === 0);
+
 /** How many of `columns` carry each element, and how many of `tables` (those with a `description`) carry theirs. */
 export function elementCounts(columns, tables = []) {
   const found = columns.map(elementsOf);

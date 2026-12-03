@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addColumns, callsRequest, checkTableId, createTables, defaultTableId, idFromLabel, isComputed, isTied, resolveColumns, twoWayPairs, twoWayWarnings } from "../js/importer.js";
+import { addColumns, callsRequest, checkTableId, createTables, defaultTableId, givesTypesOnly, idFromLabel, isComputed, isTied, resolveColumns, twoWayPairs, twoWayWarnings } from "../js/importer.js";
 
 const table = (...columns) => ({ tableId: "Source", columns: columns.map(([id, dslType, argsRaw = "", kind = "data", code = ""]) => ({ id, dslType, argsRaw, kind, code })) });
 const ids = (...pairs) => new Map(pairs);
@@ -434,4 +434,16 @@ test("a Grist that stays silent is given up on: eight seconds for a read, two mi
   const { tables, note } = await silentDetails;
   assert.equal(tables[0].id, "T", "the table is there");
   assert.match(note, /vérifiez le document avant de recommencer/);
+});
+
+test("givesTypesOnly is true for what Grist's Code View gives, formulas and two-way links included, and false as soon as one column carries a label, a description, choices, formats or a display column", () => {
+  const codeView = table(["Name", "Text"], ["Owner", "Reference", "'People'", "data"], ["Total", "Numeric", "", "formula", "return $A * 2"], ["Stamp", "Text", "", "trigger", "return 'x'"], ["Pets", "ReferenceList", "'Pets', reverse_of='Owner'"]);
+  assert.equal(givesTypesOnly([codeView]), true);
+  assert.equal(givesTypesOnly([codeView, table(["B", "Int"])]), true);
+  const withExtra = { "label='Nom complet'": ["Text", "label='Nom complet'"], "description='Pro'": ["Text", "description='Pro'"], "choices=['a', 'b']": ["Choice", "choices=['a', 'b']"], "widget_options": ["Text", "widget_options='{\"alignment\": \"center\"}'"], "visible_col='Name'": ["Reference", "'People', visible_col='Name'"] };
+  for (const [name, [dslType, argsRaw]] of Object.entries(withExtra)) {
+    assert.equal(givesTypesOnly([codeView, table(["Extra", dslType, argsRaw])]), false, name);
+  }
+  assert.equal(givesTypesOnly([table(["Name", "Text", "label='Name'"])]), true, "a label that is the identifier says nothing");
+  assert.equal(givesTypesOnly([]), false, "nothing found, nothing to say");
 });

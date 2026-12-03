@@ -29,9 +29,13 @@ du widget.
 
 ## Import
 
-1. Dans le document Grist source, ouvrez la table à dupliquer puis son menu **Code View**
-   pour obtenir son code (voir exemple ci-dessous) — ou utilisez l'onglet **Export** de ce
-   même widget sur ce document.
+1. Dans le document Grist source, utilisez l'onglet **Export** de ce même widget sur ce
+   document : il écrit aussi les libellés, les descriptions, les listes de choix et les
+   formats. Ou ouvrez la table puis son menu **Code View** pour obtenir son code (voir
+   exemple ci-dessous) : Grist n'y écrit que les identifiants et les types (avec les
+   formules et les liens bidirectionnels). Quand le texte collé n'a ni libellés, ni
+   descriptions, ni choix, ni formats, l'aperçu le dit sous son titre et rappelle d'où les
+   reprendre.
 2. Dans le document Grist de destination, ouvrez l'onglet **Import** et collez le code dans
    la zone de texte : il est analysé dès qu'il est collé (le bouton **Analyser** sert pour
    un texte tapé ou modifié).
@@ -244,6 +248,9 @@ métadonnées est un élément que le groupe **Éléments à importer** laisse d
 
 ### Limites connues
 
+- Les libellés (le nom affiché d'une colonne, « Libellé long ») ne sont repris que si le
+  texte les contient : la Code View de Grist n'écrit que les identifiants (`Libelle_long`).
+  Générez le code avec l'onglet **Export** de ce widget, dans le document d'origine.
 - Les valeurs d'une liste de choix ne sont reprises que si elles apparaissent
   explicitement dans le code sous la forme `choices=['A', 'B']`. Un texte collé depuis
   la vraie Code View de Grist (qui n'expose pas ces valeurs) ne les contient pas ; un

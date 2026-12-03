@@ -527,6 +527,30 @@ const TESTS = [
     assert.equal(await page.textContent("#action-btn"), "Create the table in this document");
   }],
 
+  ["Import: a text that gives the types and nothing more, as Grist's Code View does, says so above the preview and where to get the rest", async (page) => {
+    const note = () => page.$eval("#types-only-note", (element) => ({ hidden: element.hidden, text: element.textContent }));
+    await analyse(page, TYPES);
+    const shown = await note();
+    assert.equal(shown.hidden, false);
+    assert.equal(plain(shown.text), "Ce texte n’a ni libellés, ni descriptions, ni choix, ni formats : c’est ce que donne la « Code View » de Grist. L’onglet Export de ce widget, dans le document d’origine, les écrit.");
+    assert.equal(await page.$eval("#types-only-note", (element) => element.previousElementSibling.id), "preview-heading", "right under the heading of the preview, where it is read");
+
+    await analyse(page, WITH_FORMULA);
+    assert.equal((await note()).hidden, false, "formulas are in Grist's Code View: no reason to think that the text comes from Export");
+    await analyse(page, ALL_ELEMENTS);
+    assert.deepEqual(await note(), { hidden: true, text: "" }, "labels, choices and the rest are there: nothing to say");
+    await analyse(page, "@grist.UserTable\nclass X:\n  A = grist.Text(label='Nom complet')\n");
+    assert.equal((await note()).hidden, true, "a single label is enough");
+  }],
+
+  ["Import: the note about a text of types only is written in the language of the page, and follows it when it changes", async (page) => {
+    await analyse(page, TYPES);
+    assert.match(await textOf(page, "#types-only-note"), /^Ce texte n’a ni libellés/);
+    await page.click("#settings-btn");
+    await page.click('label.segmented-option:has(input[value="en"])');
+    assert.equal(await textOf(page, "#types-only-note"), "This text has no labels, descriptions, choices or formats, which is what Grist’s “Code View” gives. This widget’s Export tab, in the source document, writes them.");
+  }],
+
   ["Import: toggling a column keeps the keyboard where it was", async (page) => {
     await analyse(page, MULTI);
     await page.locator("#columns-preview-body input").nth(1).press("Space");

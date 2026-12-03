@@ -6,7 +6,7 @@
 import { parseGristSchema } from "./parser.js";
 import { buildElement, checklistItem, restoreFocus } from "./dom.js";
 import { fetchDocSchema } from "./schema.js";
-import { addColumns, createTables } from "./importer.js";
+import { addColumns, createTables, givesTypesOnly } from "./importer.js";
 import { sumCounts } from "./elements.js";
 import { callGrist, reportError } from "./util.js";
 import { translate, translatePlural } from "./i18n.js";
@@ -34,6 +34,7 @@ export async function analyze(ctx) {
   setStatus(null);
   resetState(state);
   ({ tables: state.parsed, warnings: state.warnings } = parseGristSchema(ui.sourceInput.value));
+  state.typesOnly = givesTypesOnly(state.parsed);
   const analysed = state.parsed;
 
   const found = analysed.length > 0;

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ELEMENTS, ELEMENT_KEYS, ELEMENT_UNITS, elementCounts, omitElements, omitTable, sumCounts } from "../js/elements.js";
+import { ELEMENTS, ELEMENT_KEYS, ELEMENT_UNITS, carriesOnlyTypes, elementCounts, omitElements, omitTable, sumCounts } from "../js/elements.js";
 import { choiceSummary } from "../js/elementsPicker.js";
 import { plain } from "./helpers.mjs";
 
@@ -116,4 +116,12 @@ test("a single element on offer is all or none, never a count", () => {
   assert.equal(plain(choiceSummary(["labels"], () => true)), "Tous");
   assert.equal(plain(choiceSummary(["labels"], () => false)), "Aucun");
   assert.equal(plain(choiceSummary([], () => true)), "Tous", "nothing to choose from is not a choice left out");
+});
+
+test("a text carries only types when none of what Grist's Code View never writes is there: formulas, two-way links and table descriptions do not count", () => {
+  assert.equal(carriesOnlyTypes(none), true);
+  assert.equal(carriesOnlyTypes({ ...none, formulas: 4, twoWay: 2, tableDescriptions: 1 }), true, "Code View writes those");
+  for (const element of ["labels", "descriptions", "choices", "options", "displayColumns"]) {
+    assert.equal(carriesOnlyTypes({ ...none, [element]: 1 }), false, element);
+  }
 });

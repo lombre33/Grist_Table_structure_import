@@ -38,8 +38,11 @@ export const STRINGS = {
     "import.step1.eyebrow": "1. Code source",
     "import.step1.label": "Code Python d’une table",
     "import.step1.hint":
-      "À copier depuis « Code View » dans le document d’origine, ou depuis l’onglet Export de ce widget. Il est " +
-      "analysé dès qu’il est collé.",
+      "À copier depuis l’onglet Export de ce widget, dans le document d’origine, ou depuis « Code View » dans Grist : ce dernier " +
+      "n’écrit ni les libellés, ni les descriptions, ni les choix, ni les formats. Il est analysé dès qu’il est collé.",
+    "import.typesOnly":
+      "Ce texte n’a ni libellés, ni descriptions, ni choix, ni formats : c’est ce que donne la « Code View » de Grist. " +
+      "L’onglet Export de ce widget, dans le document d’origine, les écrit.",
     "import.step1.placeholder": "@grist.UserTable\nclass MaTable:\n  MaColonne = grist.Text()",
     "import.analyze": "Analyser",
     "import.clear": "Effacer",
@@ -278,8 +281,11 @@ export const STRINGS = {
     "import.step1.eyebrow": "1. Source code",
     "import.step1.label": "A table’s Python code",
     "import.step1.hint":
-      "Copy it from “Code View” in the source document, or from this widget’s Export tab. It is analyzed as soon as it " +
-      "is pasted.",
+      "Copy it from this widget’s Export tab, in the source document, or from “Code View” in Grist: the latter writes no labels, " +
+      "descriptions, choices or formats. It is analyzed as soon as it is pasted.",
+    "import.typesOnly":
+      "This text has no labels, descriptions, choices or formats, which is what Grist’s “Code View” gives. " +
+      "This widget’s Export tab, in the source document, writes them.",
     "import.step1.placeholder": "@grist.UserTable\nclass MyTable:\n  MyColumn = grist.Text()",
     "import.analyze": "Analyze",
     "import.clear": "Clear",

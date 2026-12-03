@@ -139,7 +139,7 @@
         </button>
       </div>
       <label for="source-input" data-i18n="import.step1.label">Code Python d’une table</label>
-      <p id="source-hint" class="hint" data-i18n="import.step1.hint">À copier depuis &laquo;&nbsp;Code View&nbsp;&raquo; dans le document d’origine, ou depuis l’onglet Export de ce widget. Il est analysé dès qu’il est collé.</p>
+      <p id="source-hint" class="hint" data-i18n="import.step1.hint">À copier depuis l’onglet Export de ce widget, dans le document d’origine, ou depuis &laquo;&nbsp;Code View&nbsp;&raquo; dans Grist&nbsp;: ce dernier n’écrit ni les libellés, ni les descriptions, ni les choix, ni les formats. Il est analysé dès qu’il est collé.</p>
       <textarea id="source-input" rows="6" spellcheck="false" aria-describedby="source-hint"
         data-i18n-placeholder="import.step1.placeholder"
         placeholder="@grist.UserTable&#10;class MaTable:&#10;  MaColonne = grist.Text()"></textarea>
@@ -151,6 +151,7 @@
     <!-- Step 2 appears once the text is read; its action stays in view while the columns are scrolled -->
     <section id="preview-section" class="block" hidden aria-labelledby="preview-heading">
       <h2 class="eyebrow" id="preview-heading">2. Vérification avant application</h2>
+      <p id="types-only-note" class="status status-info" hidden></p>
 
       <div id="mode-block" class="field" hidden>
         <div class="segmented mode-picker" role="radiogroup" aria-label="Que faire de ce code&nbsp;?" data-i18n-aria-label="import.mode.label" aria-describedby="mode-hint">
